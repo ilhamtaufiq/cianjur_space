@@ -1,0 +1,89 @@
+---
+import "@fontsource/barlow/latin-400.css";
+import "@fontsource/barlow/latin-600.css";
+import "@fontsource/barlow-condensed/latin-600.css";
+import "../gaya.css";
+import { APLIKASI } from "../aplikasi.js";
+import Gunung from "../components/Gunung.astro";
+import Tempat from "../components/Tempat.astro";
+
+// Status dan suasana langit diisi Worker (worker/index.js) pada tiap permintaan.
+// Nilai di sini hanya cadangan yang jujur: belum ada hasil pemeriksaan.
+---
+<!doctype html>
+<html lang="id" data-langit="siang">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Cianjur Space</title>
+    <meta name="description" content="Empat aplikasi untuk pekerjaan dan layanan di Kabupaten Cianjur: arumanis, arsgis, pertamak, dan siman." />
+    <link rel="canonical" href="https://cianjur.space/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="langit">
+      <Gunung />
+      <div class="judul">
+        <p class="merek">Cianjur Space</p>
+        <h1>Air, peta, taman, makam.</h1>
+        <p class="pengantar">Empat aplikasi yang dibangun untuk pekerjaan dan layanan di Kabupaten Cianjur. Pilih yang Anda tuju.</p>
+      </div>
+      <Tempat />
+    </header>
+
+    <main>
+      <section class="bawah-tanah" aria-label="Aplikasi">
+        <ul class="aplikasi">
+          {APLIKASI.map((a) => (
+            <li data-app={a.id} data-status="tak-tahu">
+              <span class="turun" aria-hidden="true" />
+              <span class="induk" aria-hidden="true"><span class="air" /></span>
+              <svg class="katup" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <circle class="roda" cx="24" cy="24" r="19" />
+                <path class="roda" d="M24 5V43M7.5 14.5L40.5 33.5M40.5 14.5L7.5 33.5" />
+                <circle class="poros" cx="24" cy="24" r="7" />
+              </svg>
+              <a href={a.url}>
+                <span class="status" data-isi="status">Tidak diketahui</span>
+                <strong>{a.nama}</strong>
+                <span class="guna">{a.deskripsi}</span>
+                <span class="alamat">{new URL(a.url).host}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="catatan">Pipa di atas menunjukkan keadaan sebenarnya. Tiap aplikasi diperiksa setiap 5 menit; bila terganggu, airnya berhenti. <span data-isi="diperiksa">Belum ada hasil pemeriksaan.</span></p>
+      </section>
+
+      <section class="lapis liat" aria-labelledby="tentang">
+        <svg class="tepi" viewBox="0 0 1600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C180 4 320 60 520 40C740 18 860 62 1060 38C1260 14 1420 58 1600 26V71H0Z" /></svg>
+        <div class="isi">
+          <h2 id="tentang">Project kolektif, sumber terbuka</h2>
+          <div>
+            <p>Aplikasi di cianjur.space dibangun bersama-sama, dengan sumber terbuka, untuk membantu pekerjaan dan layanan di Kabupaten Cianjur.</p>
+            <p>Halaman ini bukan kanal resmi Pemerintah Kabupaten Cianjur.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lapis cadas" aria-labelledby="resmi">
+        <svg class="tepi" viewBox="0 0 1600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20L140 44L290 22L470 52L610 30L800 56L960 24L1130 48L1290 18L1450 46L1600 28V71H0Z" /></svg>
+        <div class="isi">
+          <h2 id="resmi">Mencari informasi resmi?</h2>
+          <ul class="resmi">
+            <li><a href="https://ppid.cianjurkab.go.id/"><strong>PPID</strong><span>Permohonan informasi publik kepada Pemerintah Kabupaten Cianjur</span></a></li>
+            <li><a href="https://opendata.cianjurkab.go.id/"><strong>Open Data</strong><span>Data terbuka Pemerintah Kabupaten Cianjur</span></a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lapis air-tanah">
+      <svg class="tepi" viewBox="0 0 1600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C130 30 270 50 400 40C530 30 670 50 800 40C930 30 1070 50 1200 40C1330 30 1470 50 1600 40V71H0Z" /></svg>
+      <div class="isi">
+        <p class="merek">Cianjur Space</p>
+        <p>Data di dalam aplikasi hanya untuk kepentingan dinas, sesuai kewenangan, izin, dan tujuan instansi terkait.</p>
+      </div>
+    </footer>
+  </body>
+</html>

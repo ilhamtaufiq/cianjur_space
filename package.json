@@ -1,0 +1,20 @@
+{
+  "name": "cianjur-space-landing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro build && wrangler dev --test-scheduled",
+    "test": "astro build && node --test",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^6.0.1",
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "astro": "^7.5.4"
+  }
+}

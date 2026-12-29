@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+# Cadangan DNS/ingress/Workers adalah data operasional, bukan kode.
+cadangan/
+dist/
+.astro/

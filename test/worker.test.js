@@ -1,0 +1,196 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { after, before, beforeEach, test } from "node:test";
+import { Miniflare, Response, convertV4MiniflareOptions } from "miniflare";
+import { APLIKASI } from "../src/aplikasi.js";
+import { terapkan, uptime } from "../worker/uptime.js";
+import { langit } from "../worker/langit.js";
+
+const HTML = readFileSync("dist/index.html", "utf8"); // hasil `astro build`
+const HOOK = "https://hook.test/x";
+let mf, env, worker;
+let jawaban; // host -> fungsi yang membuat Response
+let hook = [];
+let diperiksa = [];
+
+const opsi = (bindings = {}) => convertV4MiniflareOptions({
+  modulesRoot: ".",
+  modules: ["worker/index.js", "worker/uptime.js", "worker/langit.js", "src/aplikasi.js"].map(
+    (path) => ({ type: "ESModule", path }),
+  ),
+  serviceBindings: {
+    ASSETS: () => new Response(HTML, { headers: { "content-type": "text/html" } }),
+  },
+  compatibilityDate: "2026-12-01",
+  compatibilityFlags: ["global_fetch_strictly_public"],
+  kvNamespaces: ["STATUS"],
+  bindings,
+  async outboundService(req) {
+    if (req.url === HOOK) {
+      hook.push(await req.json());
+      return new Response("ok");
+    }
+    diperiksa.push(req.url);
+    const host = new URL(req.url).host;
+    return (jawaban[host] ?? (() => new Response("ok")))();
+  },
+});
+
+before(async () => {
+  mf = new Miniflare(opsi());
+});
+after(() => mf.dispose());
+beforeEach(async () => {
+  await mf.setOptions(opsi());
+  jawaban = {};
+  hook = [];
+  diperiksa = [];
+  const kv = await mf.getKVNamespace("STATUS");
+  for (const { name } of (await kv.list()).keys) await kv.delete(name);
+  worker = await mf.getWorker();
+});
+
+const cron = (menitLalu = 0) =>
+  worker.scheduled({
+    scheduledTime: new Date(Date.now() - menitLalu * 60_000),
+    cron: "*/5 * * * *",
+  });
+const ambil = (url, init) => mf.dispatchFetch(url, { redirect: "manual", ...init });
+const api = async () => (await ambil("https://cianjur.space/api/status")).json();
+const statusSiman = async () =>
+  (await api()).aplikasi.find((a) => a.id === "siman").status;
+const rusak = () => new Response("x", { status: 502 });
+
+test("sebelum ada hasil: Tidak diketahui", async () => {
+  const d = await api();
+  assert.equal(d.diperiksa_terakhir, null);
+  assert.deepEqual(d.aplikasi.map((a) => a.status), Array(4).fill("Tidak diketahui"));
+  const html = await (await ambil("https://cianjur.space/")).text();
+  assert.equal(html.match(/>Tidak diketahui</g).length, 4);
+  assert.doesNotMatch(html, />Beroperasi</);
+});
+
+test("cron memeriksa persis empat aplikasi dan landing memakai hasilnya", async () => {
+  await cron();
+  assert.deepEqual(
+    diperiksa.map((u) => new URL(u).origin).sort(),
+    APLIKASI.map((a) => a.url).sort(),
+  );
+  const d = await api();
+  assert.ok(d.aplikasi.every((a) => a.status === "Beroperasi" && a.http === 200));
+  assert.equal(d.aplikasi[0].uptime_24_jam.persen, 100);
+  const html = await (await ambil("https://cianjur.space/")).text();
+  assert.equal(html.match(/>Beroperasi</g).length, 4);
+  assert.equal(html.match(/data-status="ok"/g).length, 4);
+  assert.match(html, /Pemeriksaan terakhir \d+ \w+ \d{4} pukul \d\d\.\d\d WIB\./);
+  assert.match(html, new RegExp(`<html[^>]*data-langit="${langit()}"`));
+});
+
+test("satu kegagalan belum Terganggu, dua berturut-turut iya, lalu pulih", async () => {
+  await cron(14);
+  jawaban["siman.cianjur.space"] = rusak;
+  await cron(10);
+  assert.equal(await statusSiman(), "Beroperasi");
+  await cron(5);
+  assert.equal(await statusSiman(), "Terganggu");
+  const html = await (await ambil("https://cianjur.space/")).text();
+  assert.match(html, /data-app="siman" data-status="ganggu"/);
+  assert.equal(html.match(/>Terganggu</g).length, 1);
+  const d = await api();
+  assert.equal(d.aplikasi.filter((a) => a.status === "Terganggu").length, 1);
+  assert.equal(d.aplikasi.find((a) => a.id === "siman").http, 502);
+  jawaban = {};
+  await cron(0);
+  assert.equal(await statusSiman(), "Beroperasi");
+});
+
+test("gagal-berhasil-gagal tidak menjadi Terganggu", async () => {
+  jawaban["siman.cianjur.space"] = rusak;
+  await cron(10);
+  assert.equal(await statusSiman(), "Tidak diketahui");
+  jawaban = {};
+  await cron(5);
+  jawaban["siman.cianjur.space"] = rusak;
+  await cron(0);
+  assert.equal(await statusSiman(), "Beroperasi");
+});
+
+test("origin yang menggantung dicatat sebagai timeout", async () => {
+  jawaban["siman.cianjur.space"] = () =>
+    new Promise((r) => setTimeout(() => r(new Response("lambat")), 12_000));
+  await cron();
+  const s = (await api()).aplikasi.find((a) => a.id === "siman");
+  assert.equal(s.galat, "timeout");
+  assert.equal(s.http, null);
+});
+
+test("hasil basi (cron berhenti) menjadi Tidak diketahui", async () => {
+  await cron(20);
+  assert.equal(await statusSiman(), "Tidak diketahui");
+});
+
+test("webhook mati secara default, aktif hanya bila diisi", async () => {
+  jawaban["siman.cianjur.space"] = rusak;
+  await cron(10);
+  await cron(5);
+  assert.equal(hook.length, 0);
+
+  await mf.setOptions(opsi({ NOTIFY_WEBHOOK_URL: HOOK }));
+  worker = await mf.getWorker();
+  await cron(3); // masih Terganggu: tidak mengirim ulang
+  assert.equal(hook.length, 0);
+  jawaban = {};
+  await cron(0);
+  assert.deepEqual(hook, [{ text: "siman: Beroperasi" }]);
+});
+
+test("www dialihkan permanen ke apex beserta path dan query", async () => {
+  const r = await ambil("https://www.cianjur.space/api/status?a=1");
+  assert.equal(r.status, 301);
+  assert.equal(r.headers.get("location"), "https://cianjur.space/api/status?a=1");
+});
+
+test("header, 404, 405, dan noindex pada preview", async () => {
+  const r = await ambil("https://cianjur.space/");
+  assert.equal(r.headers.get("cache-control"), "public, max-age=60");
+  assert.match(r.headers.get("content-security-policy"), /default-src 'none'/);
+  assert.equal(r.headers.get("x-robots-tag"), null);
+  assert.match((await ambil("https://x.workers.dev/")).headers.get("x-robots-tag"), /noindex/);
+  assert.equal((await ambil("https://cianjur.space/nihil")).status, 404);
+  assert.equal((await ambil("https://cianjur.space/", { method: "POST" })).status, 405);
+});
+
+test("landing: hanya empat aplikasi, arumanis selalu huruf kecil", async () => {
+  const html = await (await ambil("https://cianjur.space/")).text();
+  const tautan = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(tautan, [
+    ...APLIKASI.map((a) => a.url),
+    "https://ppid.cianjurkab.go.id/",
+    "https://opendata.cianjurkab.go.id/",
+  ]);
+  assert.doesNotMatch(html, /Arumanis|ARUMANIS/);
+  assert.doesNotMatch(html, /financa|tpm|psk|coolify|grafana|komodo|hermes|ruang\.|2fauth|apiamis|perkim/i);
+  assert.doesNotMatch(html, /prototipe|data contoh/i);
+});
+
+test("riwayat per jam: persentase dan pemangkasan 30 hari", () => {
+  const T = Date.UTC(2026, 11, 30, 12);
+  const jam = 3_600_000;
+  let r;
+  for (let i = 40 * 24; i >= 0; i--) r = terapkan(r, { ok: i !== 30, http: 200, ms: 1 }, T - i * jam);
+  assert.equal(Object.keys(r.jam).length, 720);
+  assert.deepEqual(uptime(r.jam, T, 24), { persen: 100, pemeriksaan: 24 });
+  assert.deepEqual(uptime(r.jam, T, 720), { persen: 99.86, pemeriksaan: 720 });
+});
+
+test("langit mengikuti jam WIB", () => {
+  const wib = (j, m = 0) => langit(Date.UTC(2026, 11, 30, j - 7, m));
+  assert.deepEqual(
+    [wib(4, 59), wib(5), wib(9), wib(15, 30), wib(18, 14), wib(18, 15), wib(0)],
+    ["malam", "pagi", "siang", "sore", "sore", "malam", "malam"],
+  );
+});
+
+test("halaman patuh CSP: tanpa skrip dan gaya inline", () => {
+  assert.doesNotMatch(HTML, /<script|<style|\sstyle=|url\(data:/i);
+});

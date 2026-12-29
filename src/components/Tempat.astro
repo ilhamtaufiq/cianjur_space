@@ -1,0 +1,107 @@
+---
+// Empat tempat, satu kolom 400 unit per aplikasi, urut seperti src/aplikasi.js.
+// Pipa turun ke x = 215, 640, 960, 1400; posisinya sama dengan --x di gaya.css.
+// Teras digambar sebagai cakram bertumpuk, dari bawah ke atas.
+const teras = [
+  [600, 198, 316], [618, 166, 288], [592, 134, 262], [612, 102, 236], [626, 70, 211], [636, 40, 188],
+].map(([cx, w, y]) => {
+  const r = w * 0.25;
+  return {
+    muka: `M${cx - w} ${y}A${w} ${r} 0 0 1 ${cx + w} ${y}A${w} ${r} 0 0 1 ${cx - w} ${y}Z`,
+    tebing: `M${cx - w} ${y}V${y + 17}A${w} ${r} 0 0 0 ${cx + w} ${y + 17}V${y}Z`,
+  };
+});
+const nisan = [
+  [1256, 322], [1296, 312], [1336, 304], [1376, 298],
+  [1276, 350], [1318, 341], [1360, 334], [1402, 329],
+];
+const bunga = [[1452, 128], [1476, 112], [1500, 122], [1526, 116], [1546, 140], [1430, 156], [1562, 168], [1488, 146], [1514, 152], [1412, 184], [1578, 192]];
+---
+<svg class="tempat" viewBox="0 0 1600 430" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="c-tangki"><path d="M146 92Q215 78 284 92V178Q215 198 146 178Z" /></clipPath>
+    <clipPath id="c-ringin"><path d="M930 206C912 160 948 122 986 126C996 84 1066 74 1090 108C1132 96 1164 134 1148 170C1176 192 1160 236 1122 234C1092 254 1052 246 1040 236C1010 252 948 246 930 206Z" /></clipPath>
+  </defs>
+
+  <!-- Menara air -->
+  <g transform="translate(24 38) scale(0.89)">
+  <g class="besi">
+    <path d="M166 180L132 352M264 180L298 352M196 186L184 352M234 186L246 352" />
+    <path d="M157 226L273 270M273 226L157 270M148 270L284 318M282 270L146 318" class="tipis" />
+    <path d="M152 226H278M143 270H287M135 318H295" class="tipis" />
+  </g>
+  <rect class="pipa" x="210" y="186" width="11" height="180" />
+  <g clip-path="url(#c-tangki)">
+    <path class="tangki" d="M140 70H290V200H140Z" />
+    <path class="tangki-pita" d="M140 128Q215 146 290 128V154Q215 174 140 154Z" />
+    <path class="tangki-gelap" d="M238 70H290V200H238Z" />
+  </g>
+  <path class="atap" d="M138 94Q176 52 215 46Q254 52 292 94Q215 78 138 94Z" />
+  <path class="atap-gelap" d="M215 46Q254 52 292 94Q262 86 238 85Q236 62 215 46Z" />
+  <path class="besi" d="M215 46V30" />
+  <path class="tangki-dek" d="M134 178Q215 202 296 178V186Q215 210 134 186Z" />
+  </g>
+
+  <!-- Sawah berteras, terbaca seperti garis kontur peta -->
+  {teras.map((t, i) => (
+    <g>
+      <path class="tebing" d={t.tebing} />
+      <path class={`teras t${i % 3}`} d={t.muka} />
+    </g>
+  ))}
+  <g class="saung" transform="translate(6 14)">
+    <path class="saung-dinding" d="M478 268H518V296H478Z" />
+    <path class="jendela" d="M490 276H502V288H490Z" />
+    <path class="saung-atap" d="M464 270L482 244H514L532 270Z" />
+  </g>
+  <g class="ukur" transform="translate(2 18)">
+    <path class="besi" d="M634 122L614 170M634 122L655 170M634 122V174" />
+    <rect class="alat" x="618" y="94" width="32" height="25" rx="3" />
+    <circle class="lensa" cx="634" cy="106" r="7" />
+    <rect class="alat" x="627" y="85" width="14" height="9" />
+  </g>
+
+  <!-- Taman -->
+  <path class="pohon-c" d="M838 346C828 270 846 190 860 168C876 190 894 270 882 346Z" />
+  <path class="pohon-c-gelap" d="M860 168C876 190 894 270 882 346H864C872 280 870 220 860 168Z" />
+  <path class="batang" d="M1022 350C1030 300 1026 260 1010 218L1032 236L1040 200L1052 240L1078 214C1062 262 1060 300 1070 350Z" />
+  <g clip-path="url(#c-ringin)">
+    <path class="ringin" d="M900 60H1190V260H900Z" />
+    <path class="ringin-gelap" d="M930 214C980 226 1010 204 1046 214C1086 222 1120 190 1120 150C1118 120 1100 104 1086 90H1200V270H920Z" />
+  </g>
+  <g class="lampu">
+    <path class="besi" d="M925 352V232" />
+    <circle class="pijar" cx="925" cy="222" r="34" />
+    <circle class="bohlam" cx="925" cy="222" r="11" />
+  </g>
+  <g class="bangku">
+    <path d="M1112 318H1184M1112 306H1184M1120 330H1176" /><path d="M1118 304V352M1178 304V352" />
+  </g>
+
+  <!-- Tanah berumput -->
+  <path class="rumput" d="M0 344C90 330 160 352 250 350C330 348 360 340 430 344C560 350 700 342 800 348C930 354 1080 354 1170 350C1210 346 1240 300 1330 284C1420 268 1520 284 1600 306V430H0Z" />
+  <path class="rumput-gelap" d="M0 372C160 360 300 380 480 374C700 366 860 384 1060 380C1240 376 1400 350 1600 360V430H0Z" />
+
+  <!-- Makam dan kamboja -->
+  <g transform="translate(-42 0)">
+  <path class="kamboja" d="M1486 320C1490 280 1478 256 1452 232L1420 192M1486 300C1494 262 1512 240 1532 214L1566 186M1470 250L1480 150M1510 244L1500 136M1532 214L1540 154M1452 232L1444 166" />
+  <g class="daun">
+    {bunga.map(([x, y]) => <path d={`M${x - 24} ${y + 4}Q${x - 8} ${y - 20} ${x} ${y}Q${x + 10} ${y - 20} ${x + 24} ${y + 4}Q${x + 8} ${y + 14} ${x} ${y + 6}Q${x - 8} ${y + 14} ${x - 24} ${y + 4}Z`} />)}
+  </g>
+  <g class="bunga">{bunga.map(([x, y]) => <circle cx={x + 2} cy={y - 1} r="5.5" />)}</g>
+  </g>
+  {nisan.map(([x, y]) => (
+    <g>
+      <path class="gundukan" d={`M${x - 4} ${y + 2}Q${x + 13} ${y - 9} ${x + 32} ${y + 2}Z`} />
+      <path class="nisan" d={`M${x - 6} ${y + 3}V${y - 18}Q${x - 1} ${y - 30} ${x + 4} ${y - 18}V${y + 3}Z`} />
+      <path class="nisan-gelap" d={`M${x + 24} ${y + 3}V${y - 12}Q${x + 28} ${y - 22} ${x + 32} ${y - 12}V${y + 3}Z`} />
+    </g>
+  ))}
+
+  <!-- Potongan tanah dan pipa di dalamnya -->
+  <path class="tanah" d="M0 404C120 392 260 412 420 404C600 394 760 414 940 406C1120 398 1300 410 1600 396V431H0Z" />
+  <g class="pipa sambungan">
+    <rect x="210" y="405" width="10" height="26" /><rect x="635" y="403" width="10" height="28" />
+    <rect x="955" y="405" width="10" height="26" /><rect x="1395" y="404" width="10" height="27" />
+  </g>
+</svg>
