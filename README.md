@@ -4,18 +4,29 @@ Satu Cloudflare Worker untuk apex `cianjur.space`: landing direktori empat
 aplikasi, pemeriksaan uptime tiap 5 menit, dan `GET /api/status`.
 `www.cianjur.space` dialihkan 301 ke apex. Deploy manual, tanpa CI.
 
-Astro membangun halaman statis ke `dist/`. Worker mengisi status dan suasana
-langit (menurut jam WIB) ke halaman itu pada tiap permintaan, tanpa JavaScript di
-browser.
+Astro membangun halaman statis ke `dist/`. Worker mengisi status nyata ke
+halaman itu pada tiap permintaan. Satu-satunya JavaScript di browser adalah
+`public/utama.js` (tab direktori aplikasi dan tombol tampilan
+sistem/terang/gelap); tanpa JavaScript semua panel tampil bertumpuk dan
+tautan ke tiap aplikasi tetap bisa diakses. CSP hanya mengizinkan skrip dari
+origin sendiri (`script-src 'self'`), tanpa skrip inline.
+
+Tampilannya direktori interaktif empat aplikasi dengan palet lambang
+Kabupaten Cianjur (kuning emas, hijau gunung, biru air). Lambangnya sendiri
+tidak dipasang karena halaman ini bukan kanal resmi Pemerintah Kabupaten
+Cianjur. Logo cianjur.space adalah siluet gunung hijau tua bergaris kontur
+emas dengan gelombang biru di bawahnya (`src/components/Logo.astro`, favicon
+di `public/favicon.svg`). Font Archivo dan IBM Plex Mono di-host sendiri
+lewat paket `@fontsource`, tanpa CDN.
 
 | Berkas | Isi |
 | --- | --- |
 | `src/aplikasi.js` | Daftar aplikasi (satu-satunya tempat) |
 | `src/pages/index.astro`, `src/gaya.css` | Halaman dan gaya |
-| `src/components/` | Ilustrasi: `Gunung` dan `Tempat` |
+| `src/components/` | `Logo` (siluet kontur–gelombang) dan `Ilustrasi` antarmuka abstrak per aplikasi |
+| `public/utama.js` | Tab direktori dan tombol tampilan di browser |
 | `worker/index.js` | Routing, header keamanan, pengisian status |
 | `worker/uptime.js` | Pemeriksaan, ambang gagal, riwayat, webhook opsional |
-| `worker/langit.js` | Pagi, siang, sore, malam |
 | `scripts/cadangan.mjs` | Ekspor DNS, domain/route Worker, ingress tunnel (hanya baca) |
 | `cadangan/` | Hasil cadangan, tidak masuk git |
 
@@ -73,10 +84,11 @@ Keadaan sebelum pemasangan (cadangan 30 Des 2026):
 
 ## Mengubah daftar aplikasi
 
-Edit `src/aplikasi.js`, sesuaikan jumlah di `test/worker.test.js`, lalu deploy
-ulang. `id` adalah kunci riwayat: mempertahankannya mempertahankan uptime.
-Ilustrasi dan grid dirancang untuk empat aplikasi; bila jumlah atau urutannya
-berubah, sesuaikan juga `src/components/Tempat.astro` dan `--x` di `src/gaya.css`.
+Edit `src/aplikasi.js` (termasuk `pertanyaan` penggunanya), sesuaikan jumlah
+di `test/worker.test.js`, lalu deploy ulang. `id` adalah kunci riwayat:
+mempertahankannya mempertahankan uptime. Aplikasi baru juga perlu ilustrasi
+antarmuka abstraknya sendiri di `src/components/Ilustrasi.astro`, dipilih
+menurut `id`.
 
 ## Rollback
 

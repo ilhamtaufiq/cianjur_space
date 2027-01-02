@@ -1,11 +1,12 @@
-import { langit } from "./langit.js";
 import { BEROPERASI, TERGANGGU, bacaStatus, jalankanPemeriksaan } from "./uptime.js";
 
 const APEX = "cianjur.space";
 
 const HEADER_KEAMANAN = {
+  // script-src 'self' hanya untuk /utama.js (tab direktori + tombol
+  // tampilan); skrip inline tetap dilarang.
   "content-security-policy":
-    "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
   "x-content-type-options": "nosniff",
   "x-frame-options": "DENY",
   "referrer-policy": "strict-origin-when-cross-origin",
@@ -32,7 +33,7 @@ function jawab(isi, tipe, { status = 200, cache = "no-store", ...lain } = {}) {
   });
 }
 
-/** Mengisi status nyata dan suasana langit ke halaman statis buatan Astro. */
+/** Mengisi status nyata ke halaman statis buatan Astro. */
 async function landing(request, env, robots) {
   const [aset, data] = await Promise.all([
     env.ASSETS.fetch(new URL("/", request.url)),
@@ -40,21 +41,20 @@ async function landing(request, env, robots) {
   ]);
   if (!aset.ok) throw new Error(`Aset landing menjawab ${aset.status}`);
 
-  const isi = new HTMLRewriter().on("html", {
-    element: (el) => el.setAttribute("data-langit", langit()),
-  });
+  // Status tampil dua kali per aplikasi: di rel pilihan dan di panelnya.
+  const isi = new HTMLRewriter();
   for (const a of data.aplikasi) {
-    isi.on(`[data-app="${a.id}"]`, {
+    isi.on(`[data-app-status="${a.id}"]`, {
       element: (el) => el.setAttribute("data-status", KODE[a.status] ?? "tak-tahu"),
     });
-    isi.on(`[data-app="${a.id}"] [data-isi="status"]`, {
+    isi.on(`[data-app-status="${a.id}"] [data-isi="status"]`, {
       element: (el) => el.setInnerContent(a.status),
     });
   }
   if (data.diperiksa_terakhir) {
     const waktu = formatWaktu.format(new Date(data.diperiksa_terakhir));
     isi.on('[data-isi="diperiksa"]', {
-      element: (el) => el.setInnerContent(`Pemeriksaan terakhir ${waktu} WIB.`),
+      element: (el) => el.setInnerContent(`pemeriksaan terakhir ${waktu} WIB`),
     });
   }
 

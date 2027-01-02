@@ -1,88 +1,179 @@
 ---
-import "@fontsource/barlow/latin-400.css";
-import "@fontsource/barlow/latin-600.css";
-import "@fontsource/barlow-condensed/latin-600.css";
+import "@fontsource/archivo/latin-400.css";
+import "@fontsource/archivo/latin-500.css";
+import "@fontsource/archivo/latin-600.css";
+import "@fontsource/archivo/latin-700.css";
+import "@fontsource/archivo/latin-800.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
 import "../gaya.css";
 import { APLIKASI } from "../aplikasi.js";
-import Gunung from "../components/Gunung.astro";
-import Tempat from "../components/Tempat.astro";
+import Logo from "../components/Logo.astro";
+import Ilustrasi from "../components/Ilustrasi.astro";
 
-// Status dan suasana langit diisi Worker (worker/index.js) pada tiap permintaan.
+// Status diisi Worker (worker/index.js) pada tiap permintaan.
 // Nilai di sini hanya cadangan yang jujur: belum ada hasil pemeriksaan.
+// Tanpa JavaScript semua panel tampil bertumpuk dan tautan Buka aplikasi
+// tetap bisa diakses; public/utama.js mengubahnya menjadi tab.
+const statusCadangan = "Tidak diketahui";
 ---
+
 <!doctype html>
-<html lang="id" data-langit="siang">
+<html lang="id" data-tema="sistem">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Cianjur Space</title>
-    <meta name="description" content="Empat aplikasi untuk pekerjaan dan layanan di Kabupaten Cianjur: arumanis, arsgis, pertamak, dan siman." />
+    <meta
+      name="description"
+      content="Kumpulan aplikasi project kolektif sumber terbuka untuk pekerjaan dan layanan di Kabupaten Cianjur: arumanis, arsgis, pertamak, dan siman."
+    />
     <link rel="canonical" href="https://cianjur.space/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/utama.js" defer></script>
   </head>
-  <body>
-    <header class="langit">
-      <Gunung />
-      <div class="judul">
-        <p class="merek">Cianjur Space</p>
-        <h1>Air, peta, taman, makam.</h1>
-        <p class="pengantar">Empat aplikasi yang dibangun untuk pekerjaan dan layanan di Kabupaten Cianjur. Pilih yang Anda tuju.</p>
+  <body id="atas">
+    <header class="topbar">
+      <div class="wadah topbar-isi">
+        <a class="merek" href="#atas" aria-label="Cianjur Space, ke atas">
+          <Logo />
+          <span>Cianjur Space</span>
+        </a>
+        <nav class="nav" aria-label="Bagian halaman">
+          <a href="#aplikasi">Aplikasi</a>
+          <a href="#kolektif">Kolektif</a>
+          <a href="#resmi">Informasi resmi</a>
+        </nav>
+        <button class="tombol-tema" type="button" data-tombol-tema>
+          Tampilan: <span data-label-tema>sistem</span>
+        </button>
       </div>
-      <Tempat />
     </header>
 
-    <main>
-      <section class="bawah-tanah" aria-label="Aplikasi">
-        <ul class="aplikasi">
-          {APLIKASI.map((a) => (
-            <li data-app={a.id} data-status="tak-tahu">
-              <span class="turun" aria-hidden="true" />
-              <span class="induk" aria-hidden="true"><span class="air" /></span>
-              <svg class="katup" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <circle class="roda" cx="24" cy="24" r="19" />
-                <path class="roda" d="M24 5V43M7.5 14.5L40.5 33.5M40.5 14.5L7.5 33.5" />
-                <circle class="poros" cx="24" cy="24" r="7" />
-              </svg>
-              <a href={a.url}>
-                <span class="status" data-isi="status">Tidak diketahui</span>
-                <strong>{a.nama}</strong>
-                <span class="guna">{a.deskripsi}</span>
-                <span class="alamat">{new URL(a.url).host}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p class="catatan">Pipa di atas menunjukkan keadaan sebenarnya. Tiap aplikasi diperiksa setiap 5 menit; bila terganggu, airnya berhenti. <span data-isi="diperiksa">Belum ada hasil pemeriksaan.</span></p>
+    <main class="wadah">
+      <section class="hero" aria-labelledby="judul">
+        <svg class="kontur-latar" viewBox="0 0 520 300" aria-hidden="true" focusable="false">
+          <path d="M-20 286C110 250 170 150 250 84c22-18 38-18 60 0 80 66 140 166 230 202" />
+          <path d="M30 292c96-30 142-112 210-168 16-13 30-13 46 0 68 56 114 138 204 168" />
+          <path d="M84 296c74-22 108-82 160-124 12-10 24-10 36 0 52 42 86 102 156 124" />
+        </svg>
+        <h1 id="judul">Cianjur Space</h1>
+        <p class="lede">
+          Kumpulan aplikasi project kolektif sumber terbuka untuk pekerjaan dan
+          layanan di Kabupaten Cianjur.
+        </p>
+        <p class="fakta">
+          4 aplikasi · status diperiksa tiap 5 menit ·
+          <span data-isi="diperiksa">belum ada hasil pemeriksaan</span>
+        </p>
       </section>
 
-      <section class="lapis liat" aria-labelledby="tentang">
-        <svg class="tepi" viewBox="0 0 1600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C180 4 320 60 520 40C740 18 860 62 1060 38C1260 14 1420 58 1600 26V71H0Z" /></svg>
-        <div class="isi">
-          <h2 id="tentang">Project kolektif, sumber terbuka</h2>
+      <section class="direktori" id="aplikasi" aria-label="Direktori aplikasi">
+        <div class="rel" role="tablist" aria-label="Pilih aplikasi">
+          {APLIKASI.map((a, i) => (
+            <button
+              class="tab"
+              type="button"
+              role="tab"
+              id={`tab-${a.id}`}
+              aria-controls={`panel-${a.id}`}
+              aria-selected={i === 0 ? "true" : "false"}
+              data-tab={a.id}
+            >
+              <span class="tab-nama">{a.nama}</span>
+              <span class="status" data-app-status={a.id} data-status="tak-tahu">
+                <span class="titik" aria-hidden="true"></span>
+                <span data-isi="status">{statusCadangan}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <div class="panel-panel">
+          {APLIKASI.map((a) => (
+            <article
+              class="panel"
+              role="tabpanel"
+              id={`panel-${a.id}`}
+              aria-labelledby={`tab-${a.id}`}
+              data-panel={a.id}
+            >
+              <p class="pertanyaan">{a.pertanyaan}</p>
+              <h2 class="panel-nama">{a.nama}</h2>
+              <p class="panel-deskripsi">{a.deskripsi}</p>
+              <Ilustrasi id={a.id} />
+              <div class="panel-kaki">
+                <span class="status" data-app-status={a.id} data-status="tak-tahu">
+                  <span class="titik" aria-hidden="true"></span>
+                  <span data-isi="status">{statusCadangan}</span>
+                </span>
+                <span class="domain">{new URL(a.url).host}</span>
+                <a class="tombol-buka" href={a.url}>Buka aplikasi</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="bagian" id="kolektif" aria-labelledby="judul-kolektif">
+        <h2 id="judul-kolektif">Project kolektif, sumber terbuka</h2>
+        <div class="tiga-kolom">
           <div>
-            <p>Aplikasi di cianjur.space dibangun bersama-sama, dengan sumber terbuka, untuk membantu pekerjaan dan layanan di Kabupaten Cianjur.</p>
-            <p>Halaman ini bukan kanal resmi Pemerintah Kabupaten Cianjur.</p>
+            <h3>Dibangun bersama</h3>
+            <p>
+              Aplikasi di cianjur.space dibangun bersama-sama untuk membantu
+              pekerjaan dan layanan di Kabupaten Cianjur, dari pemantauan
+              pekerjaan sampai layanan pemakaman.
+            </p>
+          </div>
+          <div>
+            <h3>Sumber terbuka</h3>
+            <p>
+              Kodenya terbuka untuk dipelajari dan dipakai ulang. Data di dalam
+              aplikasi tetap hanya untuk kepentingan dinas, sesuai kewenangan,
+              izin, dan tujuan instansi terkait.
+            </p>
+          </div>
+          <div>
+            <h3>Bukan kanal resmi</h3>
+            <p>
+              Halaman ini bukan kanal resmi Pemerintah Kabupaten Cianjur.
+              Informasi dan layanan resmi tetap melalui kanal pemerintah daerah.
+            </p>
           </div>
         </div>
       </section>
 
-      <section class="lapis cadas" aria-labelledby="resmi">
-        <svg class="tepi" viewBox="0 0 1600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20L140 44L290 22L470 52L610 30L800 56L960 24L1130 48L1290 18L1450 46L1600 28V71H0Z" /></svg>
-        <div class="isi">
-          <h2 id="resmi">Mencari informasi resmi?</h2>
-          <ul class="resmi">
-            <li><a href="https://ppid.cianjurkab.go.id/"><strong>PPID</strong><span>Permohonan informasi publik kepada Pemerintah Kabupaten Cianjur</span></a></li>
-            <li><a href="https://opendata.cianjurkab.go.id/"><strong>Open Data</strong><span>Data terbuka Pemerintah Kabupaten Cianjur</span></a></li>
-          </ul>
-        </div>
+      <section class="bagian" id="resmi" aria-labelledby="judul-resmi">
+        <h2 id="judul-resmi">Mencari informasi resmi?</h2>
+        <ul class="resmi">
+          <li>
+            <a href="https://ppid.cianjurkab.go.id/">
+              <strong>PPID</strong>
+              <span>Permohonan informasi publik kepada Pemerintah Kabupaten Cianjur</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://opendata.cianjurkab.go.id/">
+              <strong>Open Data</strong>
+              <span>Data terbuka Pemerintah Kabupaten Cianjur</span>
+            </a>
+          </li>
+        </ul>
       </section>
     </main>
 
-    <footer class="lapis air-tanah">
-      <svg class="tepi" viewBox="0 0 1600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C130 30 270 50 400 40C530 30 670 50 800 40C930 30 1070 50 1200 40C1330 30 1470 50 1600 40V71H0Z" /></svg>
-      <div class="isi">
-        <p class="merek">Cianjur Space</p>
-        <p>Data di dalam aplikasi hanya untuk kepentingan dinas, sesuai kewenangan, izin, dan tujuan instansi terkait.</p>
+    <footer class="kaki">
+      <div class="wadah kaki-isi">
+        <span class="merek merek-kaki">
+          <Logo />
+          <span>Cianjur Space</span>
+        </span>
+        <p>
+          Data di dalam aplikasi hanya untuk kepentingan dinas, sesuai
+          kewenangan, izin, dan tujuan instansi terkait.
+        </p>
+        <span class="domain">cianjur.space</span>
       </div>
     </footer>
   </body>
