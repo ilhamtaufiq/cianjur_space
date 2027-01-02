@@ -174,6 +174,7 @@ test("landing: hanya empat aplikasi, arumanis selalu huruf kecil", async () => {
   assert.doesNotMatch(html, /financa|tpm|psk|coolify|grafana|komodo|hermes|ruang\.|2fauth|apiamis|perkim/i);
   assert.doesNotMatch(html, /prototipe|status contoh/i);
   assert.doesNotMatch(html, /Air, peta, taman, makam/);
+  assert.match(html, /status diperiksa tiap 5 menit · <span data-isi="diperiksa">/);
   for (const a of APLIKASI) assert.ok(html.includes(a.pertanyaan), a.id);
 });
 
