@@ -1,180 +1,43 @@
 ---
-import "@fontsource/archivo/latin-400.css";
-import "@fontsource/archivo/latin-500.css";
-import "@fontsource/archivo/latin-600.css";
-import "@fontsource/archivo/latin-700.css";
-import "@fontsource/archivo/latin-800.css";
-import "@fontsource/ibm-plex-mono/latin-400.css";
-import "@fontsource/ibm-plex-mono/latin-500.css";
-import "../gaya.css";
-import { APLIKASI } from "../aplikasi.js";
-import Logo from "../components/Logo.astro";
-import Ilustrasi from "../components/Ilustrasi.astro";
+import Utama from "../layouts/Utama.astro";
+import Hero from "../components/Hero.astro";
+import Masalah from "../components/Masalah.astro";
+import Layanan from "../components/Layanan.astro";
+import StudiKasus from "../components/StudiKasus.astro";
+import Proses from "../components/Proses.astro";
+import Tentang from "../components/Tentang.astro";
+import Model from "../components/Model.astro";
+import Artikel from "../components/Artikel.astro";
+import Faq from "../components/Faq.astro";
+import Kontak from "../components/Kontak.astro";
+import { FAQ } from "../faq.js";
 
-// Status diisi Worker (worker/index.js) pada tiap permintaan.
-// Nilai di sini hanya cadangan yang jujur: belum ada hasil pemeriksaan.
-// Tanpa JavaScript semua panel tampil bertumpuk dan tautan Buka aplikasi
-// tetap bisa diakses; public/utama.js mengubahnya menjadi tab.
-const statusCadangan = "Tidak diketahui";
+const faqPage = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map((f) => ({
+    "@type": "Question",
+    name: f.tanya,
+    acceptedAnswer: { "@type": "Answer", text: f.jawab },
+  })),
+};
 ---
 
-<!doctype html>
-<html lang="id" data-tema="sistem">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Cianjur Space</title>
-    <meta
-      name="description"
-      content="Kumpulan aplikasi project kolektif sumber terbuka untuk pekerjaan dan layanan di Kabupaten Cianjur: arumanis, arsgis, pertamak, dan siman."
-    />
-    <link rel="canonical" href="https://cianjur.space/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script src="/utama.js" defer></script>
-  </head>
-  <body id="atas">
-    <header class="topbar">
-      <div class="wadah topbar-isi">
-        <a class="merek" href="#atas" aria-label="Cianjur Space, ke atas">
-          <Logo />
-          <span>Cianjur Space</span>
-        </a>
-        <nav class="nav" aria-label="Bagian halaman">
-          <a href="#aplikasi">Aplikasi</a>
-          <a href="#kolektif">Kolektif</a>
-          <a href="#resmi">Informasi resmi</a>
-        </nav>
-        <button class="tombol-tema" type="button" data-tombol-tema>
-          Tampilan: <span data-label-tema>sistem</span>
-        </button>
-      </div>
-    </header>
-
-    <main class="wadah">
-      <section class="hero" aria-labelledby="judul">
-        <svg class="kontur-latar" viewBox="0 0 520 300" aria-hidden="true" focusable="false">
-          <path d="M-20 286C110 250 170 150 250 84c22-18 38-18 60 0 80 66 140 166 230 202" />
-          <path d="M30 292c96-30 142-112 210-168 16-13 30-13 46 0 68 56 114 138 204 168" />
-          <path d="M84 296c74-22 108-82 160-124 12-10 24-10 36 0 52 42 86 102 156 124" />
-        </svg>
-        <h1 id="judul">Cianjur Space</h1>
-        <p class="lede">
-          Kumpulan aplikasi project kolektif sumber terbuka untuk pekerjaan dan
-          layanan di Kabupaten Cianjur.
-        </p>
-        <p class="fakta">
-          4 aplikasi · status diperiksa tiap 5 menit ·{" "}
-          <span data-isi="diperiksa">belum ada hasil pemeriksaan</span>
-        </p>
-      </section>
-
-      <section class="direktori" id="aplikasi" aria-label="Direktori aplikasi">
-        <div class="rel" role="tablist" aria-label="Pilih aplikasi">
-          {APLIKASI.map((a, i) => (
-            <button
-              class="tab"
-              type="button"
-              role="tab"
-              id={`tab-${a.id}`}
-              aria-controls={`panel-${a.id}`}
-              aria-selected={i === 0 ? "true" : "false"}
-              data-tab={a.id}
-            >
-              <span class="tab-nama">{a.nama}</span>
-              <span class="status" data-app-status={a.id} data-status="tak-tahu">
-                <span class="titik" aria-hidden="true"></span>
-                <span data-isi="status">{statusCadangan}</span>
-              </span>
-            </button>
-          ))}
-        </div>
-
-        <div class="panel-panel">
-          {APLIKASI.map((a) => (
-            <article
-              class="panel"
-              role="tabpanel"
-              id={`panel-${a.id}`}
-              aria-labelledby={`tab-${a.id}`}
-              data-panel={a.id}
-            >
-              <p class="pertanyaan">{a.pertanyaan}</p>
-              <h2 class="panel-nama">{a.nama}</h2>
-              <p class="panel-deskripsi">{a.deskripsi}</p>
-              <Ilustrasi id={a.id} />
-              <div class="panel-kaki">
-                <span class="status" data-app-status={a.id} data-status="tak-tahu">
-                  <span class="titik" aria-hidden="true"></span>
-                  <span data-isi="status">{statusCadangan}</span>
-                </span>
-                <span class="domain">{new URL(a.url).host}</span>
-                <a class="tombol-buka" href={a.url}>Buka aplikasi</a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section class="bagian" id="kolektif" aria-labelledby="judul-kolektif">
-        <h2 id="judul-kolektif">Project kolektif, sumber terbuka</h2>
-        <div class="tiga-kolom">
-          <div>
-            <h3>Dibangun bersama</h3>
-            <p>
-              Aplikasi di cianjur.space dibangun bersama-sama untuk membantu
-              pekerjaan dan layanan di Kabupaten Cianjur, dari pemantauan
-              pekerjaan sampai layanan pemakaman.
-            </p>
-          </div>
-          <div>
-            <h3>Sumber terbuka</h3>
-            <p>
-              Kodenya terbuka untuk dipelajari dan dipakai ulang. Data di dalam
-              aplikasi tetap hanya untuk kepentingan dinas, sesuai kewenangan,
-              izin, dan tujuan instansi terkait.
-            </p>
-          </div>
-          <div>
-            <h3>Bukan kanal resmi</h3>
-            <p>
-              Halaman ini bukan kanal resmi Pemerintah Kabupaten Cianjur.
-              Informasi dan layanan resmi tetap melalui kanal pemerintah daerah.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="bagian" id="resmi" aria-labelledby="judul-resmi">
-        <h2 id="judul-resmi">Mencari informasi resmi?</h2>
-        <ul class="resmi">
-          <li>
-            <a href="https://ppid.cianjurkab.go.id/">
-              <strong>PPID</strong>
-              <span>Permohonan informasi publik kepada Pemerintah Kabupaten Cianjur</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://opendata.cianjurkab.go.id/">
-              <strong>Open Data</strong>
-              <span>Data terbuka Pemerintah Kabupaten Cianjur</span>
-            </a>
-          </li>
-        </ul>
-      </section>
-    </main>
-
-    <footer class="kaki">
-      <div class="wadah kaki-isi">
-        <span class="merek merek-kaki">
-          <Logo />
-          <span>Cianjur Space</span>
-        </span>
-        <p>
-          Data di dalam aplikasi hanya untuk kepentingan dinas, sesuai
-          kewenangan, izin, dan tujuan instansi terkait.
-        </p>
-        <span class="domain">cianjur.space</span>
-      </div>
-    </footer>
-  </body>
-</html>
+<Utama
+  judul="Jasa Pembuatan Aplikasi Cianjur — Cianjur Space"
+  keterangan="Cianjur Space adalah proyek kolektif sumber terbuka di Kabupaten Cianjur yang membangun dan menjalankan empat aplikasi: arumanis, arsgis, pertamak, dan siman. Kodenya terbuka (lisensi MIT); pendampingan memakai, memasang, menyesuaikan, dan mengembangkan aplikasi bisa diminta."
+  path="/"
+  faq
+>
+  <script slot="data-terstruktur" type="application/ld+json" set:html={JSON.stringify(faqPage)} />
+  <Hero />
+  <Masalah />
+  <Layanan />
+  <StudiKasus />
+  <Proses />
+  <Tentang />
+  <Model />
+  <Artikel />
+  <Faq />
+  <Kontak />
+</Utama>

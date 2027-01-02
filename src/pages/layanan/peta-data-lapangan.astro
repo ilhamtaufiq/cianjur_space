@@ -1,0 +1,41 @@
+---
+import Utama from "../../layouts/Utama.astro";
+import Isi from "../../components/layanan/peta-data-lapangan.astro";
+import Proses from "../../components/Proses.astro";
+import Kontak from "../../components/Kontak.astro";
+import { LAYANAN } from "../../halaman.js";
+
+const lain = LAYANAN.filter((l) => l.slug !== "peta-data-lapangan");
+---
+
+<Utama judul="Peta Digital dan Data Lapangan Cianjur — Cianjur Space" keterangan="Peta digital jaringan dan aset yang terhubung ke aplikasi pencatatannya di Kabupaten Cianjur, seperti peta jaringan air minum arsgis: sumber air, jalur pipa, bak penampung, penerima manfaat, dan foto kemajuan per pekerjaan." path="/layanan/peta-data-lapangan/" aktif="layanan">
+  <div class="wrap page-head">
+    <p class="remah"><a href="/">Beranda</a> / <a href="/layanan/">Layanan</a> / Peta dan data lapangan</p>
+    <div class="sec-head">
+      <h1>Peta dan data lapangan</h1>
+      <p>Titik dan garisnya digambar, lalu disambungkan ke catatan pekerjaannya.</p>
+    </div>
+  </div>
+  <section class="alt layanan-detail">
+    <div class="wrap">
+      <Isi />
+    </div>
+  </section>
+  <Proses />
+  <section class="layanan-lain">
+    <div class="wrap">
+      <h2>Layanan lain</h2>
+      <ul class="daftar-tautan">
+        {lain.map((l) => (
+          <li>
+            <a href={`/layanan/${l.slug}/`}>
+              <span>{l.nama}</span>
+              <span class="path">/layanan/{l.slug}/</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Kontak />
+</Utama>

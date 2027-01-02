@@ -1,0 +1,38 @@
+---
+const { tab = false } = Astro.props;
+---
+
+<article class="case-panel" id="panel-pertamak" role={tab ? "tabpanel" : undefined} aria-labelledby={tab ? "tab-pertamak" : undefined}>
+        <div class="case-top">
+          <div class="case-info">
+            <span class="case-domain">pertamak.cianjur.space</span>
+            <h3>pertamak</h3>
+            <p class="case-full">Unit pelaksana teknis daerah (UPTD) Pertamanan dan Pemakaman</p>
+            <p class="case-lede">Jurnal kerja harian petugas pertamanan dan pemakaman di Cianjur, dengan foto bukti dan titik lokasi. Rekap capaian tiap pegawai disusun dari jurnal tersebut.</p>
+            <div class="case-meta">
+              <span class="chip" data-app-status="pertamak" data-status="tak-tahu"><span class="status-dot" aria-hidden="true"></span><span data-isi="status">Tidak diketahui</span> · <span data-isi="diperiksa">belum ada hasil pemeriksaan</span></span>
+              <span class="chip">Aplikasi ponsel lapangan</span>
+              <span class="chip">Rekap kinerja</span>
+            </div>
+            <a class="btn btn-primary btn-sm" href="https://pertamak.cianjur.space" target="_blank" rel="noopener">Buka aplikasi ↗</a>
+          </div>
+          <figure class="case-visual">
+            <div class="mock" aria-hidden="true">
+              <div class="mock-bar"><i></i><i></i><i></i></div>
+              <div class="mock-row"><span class="mock-line strong w-40"></span><span class="mock-pill">Foto + lokasi</span></div>
+              <div class="mock-row"><span class="mock-line w-58"></span><span class="mock-pill">Tercatat</span></div>
+              <div class="mock-row"><span class="mock-line w-34"></span><span class="mock-pill gold">Menunggu</span></div>
+              <div class="mock-row"><span class="mock-line w-50"></span><span class="mock-pill">Tercatat</span></div>
+            </div>
+            <figcaption>Contoh tampilan, bukan data asli.</figcaption>
+          </figure>
+        </div>
+        <div class="case-bottom">
+          <p class="note-lede">Jurnal petugas dulu tersebar di kertas dan grup percakapan. Rekap capaian tiap pegawai disusun ulang dari sana setiap kali diminta.</p>
+          <ol class="flow cols-3">
+            <li><span class="flow-when">di lapangan</span><p>Petugas menulis pekerjaan hari itu dan memotret buktinya dari ponsel. Titik lokasinya ikut tercatat.</p></li>
+            <li><span class="flow-when">di kantor</span><p>Catatan yang sama bisa dilihat tanpa menunggu petugas pulang atau berkas dikirim.</p></li>
+            <li><span class="flow-when">saat rekap</span><p>Capaian tiap pegawai disusun dari jurnal harian itu, bukan diketik ulang.</p></li>
+          </ol>
+        </div>
+      </article>

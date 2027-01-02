@@ -9,3 +9,9 @@
 
 /utama.js
   Cache-Control: public, max-age=3600
+
+/kontur.svg
+  Cache-Control: public, max-age=86400
+
+/kontur-emas.svg
+  Cache-Control: public, max-age=86400

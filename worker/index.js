@@ -3,8 +3,9 @@ import { BEROPERASI, TERGANGGU, bacaStatus, jalankanPemeriksaan } from "./uptime
 const APEX = "cianjur.space";
 
 const HEADER_KEAMANAN = {
-  // script-src 'self' hanya untuk /utama.js (tab direktori + tombol
-  // tampilan); skrip inline tetap dilarang.
+  // script-src 'self' hanya untuk /utama.js (tab, FAQ, menu, tampilan);
+  // skrip inline tetap dilarang. Data terstruktur JSON-LD adalah blok data,
+  // bukan skrip yang dijalankan.
   "content-security-policy":
     "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
   "x-content-type-options": "nosniff",
@@ -34,14 +35,27 @@ function jawab(isi, tipe, { status = 200, cache = "no-store", ...lain } = {}) {
 }
 
 /** Mengisi status nyata ke halaman statis buatan Astro. */
-async function landing(request, env, robots) {
+async function halaman(request, env, robots) {
   const [aset, data] = await Promise.all([
-    env.ASSETS.fetch(new URL("/", request.url)),
+    env.ASSETS.fetch(request),
     bacaStatus(env),
   ]);
-  if (!aset.ok) throw new Error(`Aset landing menjawab ${aset.status}`);
+  if (!aset.ok) return null;
 
-  // Status tampil dua kali per aplikasi: di rel pilihan dan di panelnya.
+  const tipe = aset.headers.get("content-type") ?? "";
+  if (!tipe.includes("text/html")) {
+    // Berkas statis lain (gaya, skrip, font, sitemap, robots): teruskan
+    // apa adanya dengan header keamanan; cache mengikuti aset/_headers.
+    const headers = new Headers(aset.headers);
+    for (const [k, v] of Object.entries(HEADER_KEAMANAN)) headers.set(k, v);
+    for (const [k, v] of Object.entries(robots)) headers.set(k, v);
+    if (!headers.has("cache-control")) {
+      headers.set("cache-control", "public, max-age=3600");
+    }
+    return new Response(aset.body, { status: aset.status, headers });
+  }
+
+  // Status tampil di registri hero dan chip tiap panel studi kasus.
   const isi = new HTMLRewriter();
   for (const a of data.aplikasi) {
     isi.on(`[data-app-status="${a.id}"]`, {
@@ -88,7 +102,6 @@ export default {
     const robots =
       url.hostname === APEX ? {} : { "x-robots-tag": "noindex, nofollow" };
 
-    if (url.pathname === "/") return landing(request, env, robots);
     if (url.pathname === "/api/status") {
       const isi = JSON.stringify(await bacaStatus(env), null, 2);
       return jawab(isi, "application/json", {
@@ -96,6 +109,9 @@ export default {
         ...robots,
       });
     }
+
+    const hasil = await halaman(request, env, robots);
+    if (hasil) return hasil;
     return jawab("Halaman tidak ditemukan.\n", "text/plain", {
       status: 404,
       ...robots,

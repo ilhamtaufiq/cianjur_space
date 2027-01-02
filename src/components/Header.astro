@@ -1,0 +1,43 @@
+---
+const { aktif = "" } = Astro.props;
+const kelas = (nama) => (aktif === nama ? "aktif" : undefined);
+---
+
+<header>
+  <div class="wrap head-in">
+    <a class="brand" href="/" aria-label="Cianjur Space — beranda">
+      
+      <svg viewBox="0 0 48 48" role="img" aria-label="Logo C4 Siluet Cianjur Space">
+        <path d="M6 34 L19 12 L26 23 L31 16 L42 34 Z" fill="#1d6a35"/>
+        <path d="M13.5 27.5 L19 18.5 L23.5 25" fill="none" stroke="#c99a1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M17 31 L22.5 23.5 L27 29" fill="none" stroke="#c99a1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+        <path d="M5 39.5c4.5-3 9-3 13.5 0s9 3 13.5 0 8-2.8 11-.8" fill="none" stroke="#145f96" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span>
+        <span class="brand-name">Cianjur Space</span><br />
+        <span class="brand-sub">aplikasi sumber terbuka</span>
+      </span>
+    </a>
+    <nav class="main" aria-label="Navigasi utama">
+      <a href="/layanan/" class={kelas("layanan")} aria-current={aktif === "layanan" ? "page" : undefined}>Layanan</a>
+      <a href="/studi-kasus/" class={kelas("studi-kasus")} aria-current={aktif === "studi-kasus" ? "page" : undefined}>Studi Kasus</a>
+      <a href="/#proses">Proses</a>
+      <a href="/tentang/" class={kelas("tentang")} aria-current={aktif === "tentang" ? "page" : undefined}>Tentang</a>
+      <a href="/artikel/" class={kelas("artikel")} aria-current={aktif === "artikel" ? "page" : undefined}>Artikel</a>
+      <a href="/kontak/" class={kelas("kontak")} aria-current={aktif === "kontak" ? "page" : undefined}>Kontak</a>
+    </nav>
+    <div class="head-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tampilan terang atau gelap" title="Terang / gelap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg></button>
+      <a class="btn btn-primary btn-sm head-cta" href="/kontak/">WhatsApp</a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Menu ponsel">
+    <a href="/layanan/" class={kelas("layanan")} aria-current={aktif === "layanan" ? "page" : undefined}>Layanan</a>
+    <a href="/studi-kasus/" class={kelas("studi-kasus")} aria-current={aktif === "studi-kasus" ? "page" : undefined}>Studi Kasus</a>
+    <a href="/#proses">Proses</a>
+    <a href="/tentang/" class={kelas("tentang")} aria-current={aktif === "tentang" ? "page" : undefined}>Tentang</a>
+    <a href="/artikel/" class={kelas("artikel")} aria-current={aktif === "artikel" ? "page" : undefined}>Artikel</a>
+    <a href="/kontak/" class={kelas("kontak")} aria-current={aktif === "kontak" ? "page" : undefined}>Kontak</a>
+  </nav>
+</header>

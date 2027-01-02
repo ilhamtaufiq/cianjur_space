@@ -1,0 +1,39 @@
+---
+import Utama from "../../layouts/Utama.astro";
+import Panel from "../../components/studi/arumanis.astro";
+import Kontak from "../../components/Kontak.astro";
+import { APLIKASI } from "../../aplikasi.js";
+
+const lain = APLIKASI.filter((a) => a.id !== "arumanis");
+---
+
+<Utama judul="arumanis — Aplikasi Pekerjaan Air Minum dan Sanitasi Cianjur — Cianjur Space" keterangan="arumanis mencatat paket pekerjaan, kontrak, kemajuan lapangan, foto, dan dokumen surat untuk pekerjaan air minum dan sanitasi di Kabupaten Cianjur dalam satu aplikasi sumber terbuka berlisensi MIT." path="/studi-kasus/arumanis/" aktif="studi-kasus">
+  <div class="wrap page-head">
+    <p class="remah"><a href="/">Beranda</a> / <a href="/studi-kasus/">Studi Kasus</a> / arumanis</p>
+    <div class="sec-head">
+      <h1>arumanis</h1>
+      <p>Pekerjaan air minum dan sanitasi, dicatat dalam satu aplikasi.</p>
+    </div>
+  </div>
+  <section class="studi-detail">
+    <div class="wrap">
+      <Panel />
+    </div>
+  </section>
+  <section class="aplikasi-lain">
+    <div class="wrap">
+      <h2>Aplikasi lain</h2>
+      <ul class="daftar-tautan">
+        {lain.map((a) => (
+          <li>
+            <a href={`/studi-kasus/${a.id}/`}>
+              <span>{a.nama} — {a.deskripsi}</span>
+              <span class="path">/studi-kasus/{a.id}/</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Kontak />
+</Utama>

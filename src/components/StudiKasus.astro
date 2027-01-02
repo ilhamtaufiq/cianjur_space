@@ -1,0 +1,28 @@
+---
+import P0 from "./studi/arumanis.astro";
+import P1 from "./studi/arsgis.astro";
+import P2 from "./studi/pertamak.astro";
+import P3 from "./studi/siman.astro";
+---
+
+<section id="studi-kasus">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Catatan pekerjaan</h2>
+        <p>Empat aplikasi sumber terbuka yang dibangun dan dijalankan Cianjur Space untuk pekerjaan di Kabupaten Cianjur. Klik salah satu lidah mapnya untuk membaca catatan pekerjaannya.</p>
+      </div>
+
+      <div class="case-tabs" role="tablist" aria-label="Pilih studi kasus aplikasi">
+        <button class="case-tab" role="tab" id="tab-arumanis" aria-selected="true" tabindex="0" aria-controls="panel-arumanis" data-case="arumanis"><span class="status-dot" aria-hidden="true"></span>arumanis</button>
+        <button class="case-tab" role="tab" id="tab-arsgis" aria-selected="false" tabindex="-1" aria-controls="panel-arsgis" data-case="arsgis"><span class="status-dot" aria-hidden="true"></span>arsgis</button>
+        <button class="case-tab" role="tab" id="tab-pertamak" aria-selected="false" tabindex="-1" aria-controls="panel-pertamak" data-case="pertamak"><span class="status-dot" aria-hidden="true"></span>pertamak</button>
+        <button class="case-tab" role="tab" id="tab-siman" aria-selected="false" tabindex="-1" aria-controls="panel-siman" data-case="siman"><span class="status-dot" aria-hidden="true"></span>siman</button>
+      </div>
+
+      
+            <P0 tab />
+      <P1 tab />
+      <P2 tab />
+      <P3 tab />
+    </div>
+</section>

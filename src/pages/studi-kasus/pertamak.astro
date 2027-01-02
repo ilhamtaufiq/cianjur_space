@@ -1,0 +1,39 @@
+---
+import Utama from "../../layouts/Utama.astro";
+import Panel from "../../components/studi/pertamak.astro";
+import Kontak from "../../components/Kontak.astro";
+import { APLIKASI } from "../../aplikasi.js";
+
+const lain = APLIKASI.filter((a) => a.id !== "pertamak");
+---
+
+<Utama judul="pertamak — Jurnal Kerja Petugas Pertamanan dan Pemakaman — Cianjur Space" keterangan="pertamak adalah jurnal kerja harian petugas UPTD Pertamanan dan Pemakaman di Cianjur dengan foto bukti dan titik lokasi; rekap capaian tiap pegawai disusun dari jurnal tersebut." path="/studi-kasus/pertamak/" aktif="studi-kasus">
+  <div class="wrap page-head">
+    <p class="remah"><a href="/">Beranda</a> / <a href="/studi-kasus/">Studi Kasus</a> / pertamak</p>
+    <div class="sec-head">
+      <h1>pertamak</h1>
+      <p>Jurnal kerja harian petugas, dengan foto bukti dan titik lokasi.</p>
+    </div>
+  </div>
+  <section class="studi-detail">
+    <div class="wrap">
+      <Panel />
+    </div>
+  </section>
+  <section class="aplikasi-lain">
+    <div class="wrap">
+      <h2>Aplikasi lain</h2>
+      <ul class="daftar-tautan">
+        {lain.map((a) => (
+          <li>
+            <a href={`/studi-kasus/${a.id}/`}>
+              <span>{a.nama} — {a.deskripsi}</span>
+              <span class="path">/studi-kasus/{a.id}/</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Kontak />
+</Utama>

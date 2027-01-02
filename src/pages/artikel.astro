@@ -1,0 +1,22 @@
+---
+import Utama from "../layouts/Utama.astro";
+import Artikel from "../components/Artikel.astro";
+import Kontak from "../components/Kontak.astro";
+---
+
+<Utama
+  judul="Catatan Aplikasi dan Cara Memakainya — Cianjur Space"
+  keterangan="Rencana catatan Cianjur Space seputar aplikasi sumber terbuka dan cara memakainya di Kabupaten Cianjur: apa yang bebas dan tidak, penomoran surat satu pintu, menyiapkan data, jurnal petugas lapangan, dan data peta jaringan air minum."
+  path="/artikel/"
+  aktif="artikel"
+>
+  <div class="wrap page-head">
+    <p class="remah"><a href="/">Beranda</a> / Artikel</p>
+    <div class="sec-head">
+      <h1>Catatan</h1>
+      <p>Tulisan seputar aplikasi dan cara memakainya. Yang pertama masih direncanakan, belum ada yang terbit.</p>
+    </div>
+  </div>
+  <Artikel />
+  <Kontak />
+</Utama>

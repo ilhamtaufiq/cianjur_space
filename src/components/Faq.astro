@@ -1,0 +1,19 @@
+---
+import { FAQ } from "../faq.js";
+---
+
+<section id="faq" class="tanpa-garis-bawah">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Pertanyaan yang sering diajukan</h2>
+    </div>
+    {FAQ.map((f) => (
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          {f.tanya}<span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a"><p>{f.jawab}</p></div>
+      </div>
+    ))}
+  </div>
+</section>

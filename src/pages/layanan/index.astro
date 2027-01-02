@@ -1,0 +1,24 @@
+---
+import Utama from "../../layouts/Utama.astro";
+import Layanan from "../../components/Layanan.astro";
+import Proses from "../../components/Proses.astro";
+import Kontak from "../../components/Kontak.astro";
+---
+
+<Utama
+  judul="Layanan Aplikasi di Cianjur — Cianjur Space"
+  keterangan="Layanan Cianjur Space seputar aplikasi di Kabupaten Cianjur: memakai aplikasi sumber terbuka yang sudah ada, membuat aplikasi dan sistem informasi, peta dan data lapangan, aplikasi ponsel lapangan, serta pelatihan, dukungan, dan pengembangan lanjutan."
+  path="/layanan/"
+  aktif="layanan"
+>
+  <div class="wrap page-head">
+    <p class="remah"><a href="/">Beranda</a> / Layanan</p>
+    <div class="sec-head">
+      <h1>Layanan aplikasi di Cianjur</h1>
+      <p>Semua seputar aplikasi, untuk dinas, UPTD, desa, BUMD, CV, dan usaha di Kabupaten Cianjur.</p>
+    </div>
+  </div>
+  <Layanan />
+  <Proses />
+  <Kontak />
+</Utama>

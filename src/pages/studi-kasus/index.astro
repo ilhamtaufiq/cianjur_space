@@ -1,0 +1,38 @@
+---
+import Utama from "../../layouts/Utama.astro";
+import StudiKasus from "../../components/StudiKasus.astro";
+import Kontak from "../../components/Kontak.astro";
+import { APLIKASI } from "../../aplikasi.js";
+---
+
+<Utama
+  judul="Studi Kasus Aplikasi Sumber Terbuka Cianjur — Cianjur Space"
+  keterangan="Catatan pekerjaan empat aplikasi sumber terbuka Cianjur Space di Kabupaten Cianjur: arumanis untuk pekerjaan air minum dan sanitasi, arsgis peta jaringan air minum, pertamak jurnal petugas, dan siman layanan pemakaman warga."
+  path="/studi-kasus/"
+  aktif="studi-kasus"
+>
+  <div class="wrap page-head">
+    <p class="remah"><a href="/">Beranda</a> / Studi Kasus</p>
+    <div class="sec-head">
+      <h1>Studi kasus aplikasi</h1>
+      <p>Empat aplikasi yang dibangun dan dijalankan untuk pekerjaan di Kabupaten Cianjur. Kodenya terbuka (lisensi MIT), datanya tidak ditampilkan di halaman ini.</p>
+    </div>
+  </div>
+  <StudiKasus />
+  <section class="aplikasi-lain">
+    <div class="wrap">
+      <h2>Halaman tiap aplikasi</h2>
+      <ul class="daftar-tautan">
+        {APLIKASI.map((a) => (
+          <li>
+            <a href={`/studi-kasus/${a.id}/`}>
+              <span>{a.nama} — {a.deskripsi}</span>
+              <span class="path">/studi-kasus/{a.id}/</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Kontak />
+</Utama>
