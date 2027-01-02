@@ -1,31 +1,54 @@
 # cianjur-space-landing
 
-Satu Cloudflare Worker untuk apex `cianjur.space`: landing direktori empat
-aplikasi, pemeriksaan uptime tiap 5 menit, dan `GET /api/status`.
-`www.cianjur.space` dialihkan 301 ke apex. Deploy manual, tanpa CI.
+Satu Cloudflare Worker untuk apex `cianjur.space`: situs Cianjur Space,
+proyek kolektif sumber terbuka yang membangun dan menjalankan aplikasi untuk
+pekerjaan di Kabupaten Cianjur, pemeriksaan uptime empat aplikasinya tiap
+5 menit, dan `GET /api/status`. `www.cianjur.space` dialihkan 301 ke apex.
+Deploy manual, tanpa CI.
 
-Astro membangun halaman statis ke `dist/`. Worker mengisi status nyata ke
-halaman itu pada tiap permintaan. Satu-satunya JavaScript di browser adalah
-`public/utama.js` (tab direktori aplikasi dan tombol tampilan
-sistem/terang/gelap); tanpa JavaScript semua panel tampil bertumpuk dan
-tautan ke tiap aplikasi tetap bisa diakses. CSP hanya mengizinkan skrip dari
-origin sendiri (`script-src 'self'`), tanpa skrip inline.
+Astro membangun halaman statis ke `dist/`: beranda, halaman layanan
+(`/layanan/` beserta lima halaman rinciannya), studi kasus empat aplikasi
+(`/studi-kasus/` beserta halaman tiap aplikasi), `/tentang/`, `/model/`,
+`/artikel/` (indeks catatan yang direncanakan, belum ada yang terbit), dan
+`/kontak/`. Tiap halaman punya judul, keterangan, dan canonical sendiri,
+ditambah Open Graph, `sitemap.xml` dari daftar halaman yang sama
+(`src/halaman.js`), `robots.txt`, dan data terstruktur ProfessionalService
+dengan wilayah layanan Kabupaten Cianjur serta FAQPage di beranda.
+Pendaftaran ke Google Search Console dan Bing Webmaster Tools belum
+dilakukan; peringkat pencarian tidak dijanjikan.
 
-Tampilannya direktori interaktif empat aplikasi dengan palet lambang
-Kabupaten Cianjur (kuning emas, hijau gunung, biru air). Lambangnya sendiri
-tidak dipasang karena halaman ini bukan kanal resmi Pemerintah Kabupaten
-Cianjur. Logo cianjur.space adalah siluet gunung hijau tua bergaris kontur
-emas dengan gelombang biru di bawahnya (`src/components/Logo.astro`, favicon
-di `public/favicon.svg`). Font Archivo dan IBM Plex Mono di-host sendiri
-lewat paket `@fontsource`, tanpa CDN.
+Worker mengisi status nyata ke halaman pada tiap permintaan. Satu-satunya
+JavaScript yang dijalankan di browser adalah `public/utama.js` (tab studi
+kasus, FAQ, menu ponsel, tombol tampilan terang/gelap yang tersimpan);
+tanpa JavaScript semua panel dan jawaban FAQ tampil dan tautan ke tiap
+aplikasi tetap bisa diakses. CSP hanya mengizinkan skrip dari origin sendiri
+(`script-src 'self'`), tanpa skrip inline selain blok data JSON-LD.
+
+Tampilannya meja kerja dan arsip berkas: kertas krem bergaris, garis kontur
+gunung, cap, dan label map, dengan palet lambang Kabupaten Cianjur (kuning
+emas, hijau gunung, biru air). Lambangnya sendiri tidak dipasang karena
+situs ini bukan kanal resmi Pemerintah Kabupaten Cianjur. Logo Cianjur Space
+adalah siluet gunung hijau tua bergaris kontur emas dengan gelombang biru di
+bawahnya (favicon di `public/favicon.svg`). Font Archivo, Bricolage
+Grotesque, Spectral, dan IBM Plex Mono di-host sendiri lewat paket
+`@fontsource`, tanpa CDN.
+
+Empat aplikasi milik Cianjur Space — arumanis, arsgis, pertamak, siman —
+kodenya terbuka berlisensi MIT; data di dalamnya hanya untuk kepentingan
+dinas atau instansi pemiliknya. Pendampingan yang ditawarkan hanya seputar
+aplikasi. Pekerjaan aplikasi untuk klien tertutup dan rahasia.
 
 | Berkas | Isi |
 | --- | --- |
 | `src/aplikasi.js` | Daftar aplikasi (satu-satunya tempat) |
-| `src/pages/index.astro`, `src/gaya.css` | Halaman dan gaya |
-| `src/components/` | `Logo` (siluet kontur–gelombang) dan `Ilustrasi` antarmuka abstrak per aplikasi |
-| `public/utama.js` | Tab direktori dan tombol tampilan di browser |
-| `worker/index.js` | Routing, header keamanan, pengisian status |
+| `src/halaman.js` | Daftar halaman publik untuk sitemap dan tautan antarhalaman |
+| `src/faq.js` | Pertanyaan yang sering diajukan (tampilan dan data terstruktur) |
+| `src/pages/` | Beranda dan halaman layanan, studi kasus, tentang, model, artikel, kontak, sitemap |
+| `src/layouts/Utama.astro` | Kerangka halaman: metadata SEO, header, footer |
+| `src/components/` | Bagian halaman (hero, layanan, studi kasus, tentang, model, FAQ, kontak) |
+| `src/gaya.css` | Gaya meja kerja dan arsip berkas, terang dan gelap |
+| `public/utama.js` | Tab studi kasus, FAQ, menu ponsel, tampilan terang/gelap |
+| `worker/index.js` | Routing semua halaman, header keamanan, pengisian status |
 | `worker/uptime.js` | Pemeriksaan, ambang gagal, riwayat, webhook opsional |
 | `scripts/cadangan.mjs` | Ekspor DNS, domain/route Worker, ingress tunnel (hanya baca) |
 | `cadangan/` | Hasil cadangan, tidak masuk git |
@@ -84,11 +107,11 @@ Keadaan sebelum pemasangan (cadangan 30 Des 2026):
 
 ## Mengubah daftar aplikasi
 
-Edit `src/aplikasi.js` (termasuk `pertanyaan` penggunanya), sesuaikan jumlah
-di `test/worker.test.js`, lalu deploy ulang. `id` adalah kunci riwayat:
-mempertahankannya mempertahankan uptime. Aplikasi baru juga perlu ilustrasi
-antarmuka abstraknya sendiri di `src/components/Ilustrasi.astro`, dipilih
-menurut `id`.
+Edit `src/aplikasi.js`, buat halaman studi kasusnya di
+`src/pages/studi-kasus/` beserta panel catatannya di `src/components/studi/`,
+tambahkan halamannya ke `src/halaman.js`, sesuaikan jumlah di
+`test/worker.test.js`, lalu deploy ulang. `id` adalah kunci riwayat:
+mempertahankannya mempertahankan uptime.
 
 ## Rollback
 
@@ -112,7 +135,7 @@ menurut `id`.
 - **Status.** Berhasil = respons akhir 2xx dalam 10 detik. Dua kegagalan
   berturut-turut → Terganggu. Satu keberhasilan → Beroperasi. Hasil berumur lebih
   dari 15 menit → Tidak diketahui.
-- **Kesegaran.** KV bisa tertunda ±60 detik; cache landing 60 detik, API 30 detik.
+- **Kesegaran.** KV bisa tertunda ±60 detik; cache halaman 60 detik, API 30 detik.
 - **Webhook opsional** mati selama secret kosong. Mengaktifkan:
   `npx wrangler secret put NOTIFY_WEBHOOK_URL`. Worker mengirim `{"text": "..."}`
   saat aplikasi masuk atau keluar dari status Terganggu.

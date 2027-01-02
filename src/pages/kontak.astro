@@ -1,0 +1,22 @@
+---
+import Utama from "../layouts/Utama.astro";
+import Kontak from "../components/Kontak.astro";
+import Faq from "../components/Faq.astro";
+---
+
+<Utama
+  judul="Kontak Cianjur Space — Ceritakan Masalah Aplikasinya"
+  keterangan="Hubungi Cianjur Space lewat WhatsApp untuk pendampingan dan pengembangan aplikasi di Kabupaten Cianjur: masalahnya apa, siapa yang mencatat dan memeriksa, dan data apa saja yang sudah ada."
+  path="/kontak/"
+  aktif="kontak"
+>
+  <div class="wrap page-head">
+    <p class="remah"><a href="/">Beranda</a> / Kontak</p>
+    <div class="sec-head">
+      <h1>Mulai dari masalahnya</h1>
+      <p>Pekerjaan aplikasi yang diambil dari Kabupaten Cianjur saja: dinas, UPTD, desa, BUMD, CV, dan usaha di sini.</p>
+    </div>
+  </div>
+  <Kontak />
+  <Faq />
+</Utama>

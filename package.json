@@ -13,8 +13,10 @@
     "wrangler": "^4.177.0"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.3",
     "@fontsource/archivo": "^6.0.3",
     "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@fontsource/spectral": "^6.0.2",
     "astro": "^7.5.4"
   }
 }

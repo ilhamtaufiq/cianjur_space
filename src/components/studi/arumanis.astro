@@ -1,0 +1,40 @@
+---
+const { tab = false } = Astro.props;
+---
+
+<article class="case-panel" id="panel-arumanis" role={tab ? "tabpanel" : undefined} aria-labelledby={tab ? "tab-arumanis" : undefined}>
+        <div class="case-top">
+          <div class="case-info">
+            <span class="case-domain">arumanis.cianjur.space</span>
+            <h3>arumanis</h3>
+            <p class="case-full">Pekerjaan air minum dan sanitasi</p>
+            <p class="case-lede">Paket pekerjaan, kontrak, kemajuan lapangan, foto, dan dokumen surat untuk pekerjaan air minum dan sanitasi di Cianjur dicatat dalam satu aplikasi.</p>
+            <div class="case-meta">
+              <span class="chip" data-app-status="arumanis" data-status="tak-tahu"><span class="status-dot" aria-hidden="true"></span><span data-isi="status">Tidak diketahui</span> · <span data-isi="diperiksa">belum ada hasil pemeriksaan</span></span>
+              <span class="chip">Aplikasi di peramban internet</span>
+              <span class="chip">Penomoran dan dokumen</span>
+            </div>
+            <a class="btn btn-primary btn-sm" href="https://arumanis.cianjur.space" target="_blank" rel="noopener">Buka aplikasi ↗</a>
+          </div>
+          <figure class="case-visual">
+            <div class="mock" aria-hidden="true">
+              <div class="mock-bar"><i></i><i></i><i></i></div>
+              <div class="mock-row"><span class="mock-line strong w-46"></span><span class="mock-pill">Berjalan</span></div>
+              <div class="mock-row"><span class="mock-line w-62"></span><span class="mock-pill gold">Foto 75%</span></div>
+              <div class="mock-row"><span class="mock-line w-38"></span><span class="mock-pill">Dokumen lengkap</span></div>
+              <div class="mock-row"><span class="mock-line w-54"></span><span class="mock-pill gold">Perlu dicek</span></div>
+            </div>
+            <figcaption>Contoh tampilan, bukan data asli.</figcaption>
+          </figure>
+        </div>
+        <div class="case-bottom">
+          <p class="note-lede">Dulu data satu paket pekerjaan berpindah-pindah berkas, dan nomor surat dibuat sendiri-sendiri sampai pernah bentrok. Sekarang urutannya begini:</p>
+          <ol class="flow">
+            <li><span class="flow-when">data masuk sekali</span><p>Paket, kontrak, dan penerima dicatat satu kali, lalu dipakai ulang untuk dokumen berikutnya.</p></li>
+            <li><span class="flow-when">nomor surat satu pintu</span><p>Urutan nomor diatur satu tempat, tidak lagi dibuat per orang.</p></li>
+            <li><span class="flow-when">dokumen dari data</span><p>Surat dan dokumen kontrak disusun dari catatan yang sudah ada, lalu diperiksa sebelum ditandatangani.</p></li>
+            <li><span class="flow-when">foto per pekerjaan</span><p>Foto kemajuan dari lapangan terkumpul di paketnya masing-masing, bukan di grup percakapan.</p></li>
+          </ol>
+          <p class="case-foot">Dipakai untuk pekerjaan air minum dan sanitasi di Kabupaten Cianjur. Data di dalamnya tidak ditampilkan di halaman ini.</p>
+        </div>
+      </article>

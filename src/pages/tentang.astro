@@ -1,0 +1,24 @@
+---
+import Utama from "../layouts/Utama.astro";
+import Tentang from "../components/Tentang.astro";
+import Model from "../components/Model.astro";
+import Kontak from "../components/Kontak.astro";
+---
+
+<Utama
+  judul="Tentang Cianjur Space — Proyek Kolektif Aplikasi Sumber Terbuka"
+  keterangan="Cianjur Space adalah proyek kolektif sumber terbuka dengan semangat nirlaba yang berbasis di Kabupaten Cianjur, membangun dan menjalankan empat aplikasi: arumanis, arsgis, pertamak, dan siman. Bukan kanal resmi Pemerintah Kabupaten Cianjur."
+  path="/tentang/"
+  aktif="tentang"
+>
+  <div class="wrap page-head">
+    <p class="remah"><a href="/">Beranda</a> / Tentang</p>
+    <div class="sec-head">
+      <h1>Tentang Cianjur Space</h1>
+      <p>Proyek kolektif sumber terbuka yang menangani aplikasi untuk pekerjaan di Kabupaten Cianjur.</p>
+    </div>
+  </div>
+  <Tentang />
+  <Model />
+  <Kontak />
+</Utama>

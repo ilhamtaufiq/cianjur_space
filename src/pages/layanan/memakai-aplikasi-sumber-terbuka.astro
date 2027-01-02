@@ -1,0 +1,41 @@
+---
+import Utama from "../../layouts/Utama.astro";
+import Isi from "../../components/layanan/memakai-aplikasi-sumber-terbuka.astro";
+import Proses from "../../components/Proses.astro";
+import Kontak from "../../components/Kontak.astro";
+import { LAYANAN } from "../../halaman.js";
+
+const lain = LAYANAN.filter((l) => l.slug !== "memakai-aplikasi-sumber-terbuka");
+---
+
+<Utama judul="Memakai Aplikasi Sumber Terbuka untuk Instansi — Cianjur Space" keterangan="Memakai, memasang, dan menyesuaikan empat aplikasi sumber terbuka Cianjur Space — arumanis, arsgis, pertamak, dan siman — untuk cara kerja instansi, desa, atau usaha di Kabupaten Cianjur. Kode berlisensi MIT, data tetap milik pemakai." path="/layanan/memakai-aplikasi-sumber-terbuka/" aktif="layanan">
+  <div class="wrap page-head">
+    <p class="remah"><a href="/">Beranda</a> / <a href="/layanan/">Layanan</a> / Memakai aplikasi yang sudah terbuka</p>
+    <div class="sec-head">
+      <h1>Memakai aplikasi yang sudah terbuka</h1>
+      <p>Kode terbuka, datanya tetap milik pemakai.</p>
+    </div>
+  </div>
+  <section class="alt layanan-detail">
+    <div class="wrap">
+      <Isi />
+    </div>
+  </section>
+  <Proses />
+  <section class="layanan-lain">
+    <div class="wrap">
+      <h2>Layanan lain</h2>
+      <ul class="daftar-tautan">
+        {lain.map((l) => (
+          <li>
+            <a href={`/layanan/${l.slug}/`}>
+              <span>{l.nama}</span>
+              <span class="path">/layanan/{l.slug}/</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Kontak />
+</Utama>

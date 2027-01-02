@@ -1,0 +1,39 @@
+---
+import Utama from "../../layouts/Utama.astro";
+import Panel from "../../components/studi/arsgis.astro";
+import Kontak from "../../components/Kontak.astro";
+import { APLIKASI } from "../../aplikasi.js";
+
+const lain = APLIKASI.filter((a) => a.id !== "arsgis");
+---
+
+<Utama judul="arsgis — Peta Digital Jaringan Air Minum Cianjur — Cianjur Space" keterangan="arsgis adalah arumanis Geographic Information System: peta digital jaringan air minum perdesaan di Kabupaten Cianjur — sumber air, jalur pipa, bak penampung, dan penerima manfaat — terhubung dengan data pekerjaannya." path="/studi-kasus/arsgis/" aktif="studi-kasus">
+  <div class="wrap page-head">
+    <p class="remah"><a href="/">Beranda</a> / <a href="/studi-kasus/">Studi Kasus</a> / arsgis</p>
+    <div class="sec-head">
+      <h1>arsgis</h1>
+      <p>Peta digital jaringan air minum perdesaan di Kabupaten Cianjur.</p>
+    </div>
+  </div>
+  <section class="studi-detail">
+    <div class="wrap">
+      <Panel />
+    </div>
+  </section>
+  <section class="aplikasi-lain">
+    <div class="wrap">
+      <h2>Aplikasi lain</h2>
+      <ul class="daftar-tautan">
+        {lain.map((a) => (
+          <li>
+            <a href={`/studi-kasus/${a.id}/`}>
+              <span>{a.nama} — {a.deskripsi}</span>
+              <span class="path">/studi-kasus/{a.id}/</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Kontak />
+</Utama>

@@ -1,0 +1,49 @@
+---
+const { tab = false } = Astro.props;
+---
+
+<article class="case-panel" id="panel-arsgis" role={tab ? "tabpanel" : undefined} aria-labelledby={tab ? "tab-arsgis" : undefined}>
+        <div class="case-top">
+          <div class="case-info">
+            <span class="case-domain">arsgis.cianjur.space</span>
+            <h3>arsgis</h3>
+            <p class="case-full">Peta digital jaringan air minum</p>
+            <p class="case-lede">Peta jaringan air minum perdesaan di Kabupaten Cianjur: sumber air, jalur pipa, bak penampung, dan penerima manfaat, terhubung dengan data pekerjaannya.</p>
+            <div class="case-meta">
+              <span class="chip" data-app-status="arsgis" data-status="tak-tahu"><span class="status-dot" aria-hidden="true"></span><span data-isi="status">Tidak diketahui</span> · <span data-isi="diperiksa">belum ada hasil pemeriksaan</span></span>
+              <span class="chip">Peta digital</span>
+              <span class="chip">Data lapangan</span>
+            </div>
+            <a class="btn btn-primary btn-sm" href="https://arsgis.cianjur.space" target="_blank" rel="noopener">Buka aplikasi ↗</a>
+          </div>
+          <figure class="case-visual">
+            <div class="mock" aria-hidden="true">
+              <div class="mock-bar"><i></i><i></i><i></i></div>
+              <div class="mock-map">
+                <svg viewBox="0 0 320 190" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 150 C70 120 110 160 180 120 C240 86 280 110 320 84" fill="none" stroke="#145f96" stroke-width="3" opacity=".55"/>
+                  <path d="M30 170 L96 108 L150 126 L214 66 L286 40" fill="none" stroke="#1d6a35" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M96 108 L120 60 L196 44" fill="none" stroke="#c99a1e" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+                  <circle cx="30" cy="170" r="7" fill="#145f96"/>
+                  <circle cx="96" cy="108" r="6" fill="#1d6a35"/>
+                  <circle cx="150" cy="126" r="6" fill="#1d6a35"/>
+                  <circle cx="214" cy="66" r="6" fill="#1d6a35"/>
+                  <circle cx="286" cy="40" r="7" fill="#c99a1e"/>
+                  <circle cx="120" cy="60" r="5" fill="#c99a1e"/>
+                </svg>
+              </div>
+            </div>
+            <figcaption>Contoh tampilan, bukan data asli.</figcaption>
+          </figure>
+        </div>
+        <div class="case-bottom">
+          <p class="note-lede">Jalur pipa di desa selama ini kebanyakan hanya diingat petugas yang lama bertugas. Di peta digital ini titik dan garisnya digambar, lalu disambungkan ke catatan pekerjaannya di arumanis.</p>
+          <ul class="file-rows">
+            <li><span class="f-name">sumber air</span><p>titik awal jaringan di tiap desa</p></li>
+            <li><span class="f-name">jalur pipa</span><p>garis yang menghubungkan sumber ke bak penampung dan rumah penerima</p></li>
+            <li><span class="f-name">bak penampung</span><p>tempat air disimpan sebelum dibagi ke penerima</p></li>
+            <li><span class="f-name">penerima manfaat</span><p>rumah atau kelompok yang menerima sambungan</p></li>
+          </ul>
+          <p class="case-foot">Petanya bisa dibuka dari kantor maupun dari lapangan.</p>
+        </div>
+      </article>

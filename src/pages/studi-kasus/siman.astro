@@ -1,0 +1,39 @@
+---
+import Utama from "../../layouts/Utama.astro";
+import Panel from "../../components/studi/siman.astro";
+import Kontak from "../../components/Kontak.astro";
+import { APLIKASI } from "../../aplikasi.js";
+
+const lain = APLIKASI.filter((a) => a.id !== "siman");
+---
+
+<Utama judul="siman — Layanan Pemakaman dan Surat Izin Penguburan Cianjur — Cianjur Space" keterangan="siman mencatat layanan pemakaman dan surat izin penguburan warga di Cianjur, dari pengajuan sampai surat terbit dan arsipnya tersimpan." path="/studi-kasus/siman/" aktif="studi-kasus">
+  <div class="wrap page-head">
+    <p class="remah"><a href="/">Beranda</a> / <a href="/studi-kasus/">Studi Kasus</a> / siman</p>
+    <div class="sec-head">
+      <h1>siman</h1>
+      <p>Layanan pemakaman warga, dari pengajuan sampai arsip.</p>
+    </div>
+  </div>
+  <section class="studi-detail">
+    <div class="wrap">
+      <Panel />
+    </div>
+  </section>
+  <section class="aplikasi-lain">
+    <div class="wrap">
+      <h2>Aplikasi lain</h2>
+      <ul class="daftar-tautan">
+        {lain.map((a) => (
+          <li>
+            <a href={`/studi-kasus/${a.id}/`}>
+              <span>{a.nama} — {a.deskripsi}</span>
+              <span class="path">/studi-kasus/{a.id}/</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Kontak />
+</Utama>

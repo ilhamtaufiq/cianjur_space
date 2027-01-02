@@ -1,0 +1,41 @@
+---
+import Utama from "../../layouts/Utama.astro";
+import Isi from "../../components/layanan/pendampingan-aplikasi.astro";
+import Proses from "../../components/Proses.astro";
+import Kontak from "../../components/Kontak.astro";
+import { LAYANAN } from "../../halaman.js";
+
+const lain = LAYANAN.filter((l) => l.slug !== "pendampingan-aplikasi");
+---
+
+<Utama judul="Pendampingan Aplikasi di Cianjur — Cianjur Space" keterangan="Pendampingan aplikasi di Kabupaten Cianjur: mengajari pemakai, menemani saat mulai dipakai sehari-hari, menjaga aplikasi tetap jalan, dan mengembangkannya mengikuti kebutuhan yang muncul dari pemakaian nyata." path="/layanan/pendampingan-aplikasi/" aktif="layanan">
+  <div class="wrap page-head">
+    <p class="remah"><a href="/">Beranda</a> / <a href="/layanan/">Layanan</a> / Pelatihan, dukungan, dan pengembangan lanjutan</p>
+    <div class="sec-head">
+      <h1>Pelatihan, dukungan, dan pengembangan lanjutan</h1>
+      <p>Aplikasi tidak berhenti di versi pertama.</p>
+    </div>
+  </div>
+  <section class="alt layanan-detail">
+    <div class="wrap">
+      <Isi />
+    </div>
+  </section>
+  <Proses />
+  <section class="layanan-lain">
+    <div class="wrap">
+      <h2>Layanan lain</h2>
+      <ul class="daftar-tautan">
+        {lain.map((l) => (
+          <li>
+            <a href={`/layanan/${l.slug}/`}>
+              <span>{l.nama}</span>
+              <span class="path">/layanan/{l.slug}/</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Kontak />
+</Utama>

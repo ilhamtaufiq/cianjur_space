@@ -1,0 +1,23 @@
+---
+import Utama from "../layouts/Utama.astro";
+import Model from "../components/Model.astro";
+import Faq from "../components/Faq.astro";
+import Kontak from "../components/Kontak.astro";
+---
+
+<Utama
+  judul="Aplikasi Sumber Terbuka Cianjur: Kode Terbuka, Pendampingan Bisa Diminta"
+  keterangan="Empat aplikasi Cianjur Space berlisensi MIT: kodenya boleh dipakai dan dikembangkan siapa pun, datanya tetap milik instansi atau pemakainya. Yang dibayar adalah waktu pendampingannya. Pekerjaan aplikasi untuk klien tertutup dan rahasia."
+  path="/model/"
+>
+  <div class="wrap page-head">
+    <p class="remah"><a href="/">Beranda</a> / Model sumber terbuka</p>
+    <div class="sec-head">
+      <h1>Aplikasinya terbuka. Kami bisa diajak duduk bareng.</h1>
+      <p>Cara Cianjur Space bekerja: kode aplikasi miliknya sendiri terbuka, pendampingannya yang menopang proyek ini.</p>
+    </div>
+  </div>
+  <Model />
+  <Faq />
+  <Kontak />
+</Utama>

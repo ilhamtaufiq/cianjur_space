@@ -1,8 +1,8 @@
 // Satu-satunya daftar aplikasi: dipakai landing, pemeriksaan, dan /api/status.
 // `id` adalah kunci riwayat di KV; jangan diganti untuk aplikasi yang sama.
 // Hanya aplikasi publik. Jangan menambah aplikasi admin/internal di sini.
-// Ilustrasi antarmuka per aplikasi ada di src/components/Ilustrasi.astro,
-// dipilih menurut `id`; aplikasi baru perlu ilustrasinya sendiri di sana.
+// Catatan pekerjaan per aplikasi ada di src/components/studi/<id>.astro
+// dan halamannya di src/pages/studi-kasus/<id>.astro.
 export const APLIKASI = [
   {
     id: "arumanis",

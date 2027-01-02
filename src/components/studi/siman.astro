@@ -1,0 +1,39 @@
+---
+const { tab = false } = Astro.props;
+---
+
+<article class="case-panel" id="panel-siman" role={tab ? "tabpanel" : undefined} aria-labelledby={tab ? "tab-siman" : undefined}>
+        <div class="case-top">
+          <div class="case-info">
+            <span class="case-domain">siman.cianjur.space</span>
+            <h3>siman</h3>
+            <p class="case-full">Layanan pemakaman warga</p>
+            <p class="case-lede">Pencatatan layanan pemakaman dan surat izin penguburan di Cianjur, dari pengajuan sampai surat terbit dan arsipnya tersimpan.</p>
+            <div class="case-meta">
+              <span class="chip" data-app-status="siman" data-status="tak-tahu"><span class="status-dot" aria-hidden="true"></span><span data-isi="status">Tidak diketahui</span> · <span data-isi="diperiksa">belum ada hasil pemeriksaan</span></span>
+              <span class="chip">Aplikasi di peramban internet</span>
+              <span class="chip">Layanan warga</span>
+            </div>
+            <a class="btn btn-primary btn-sm" href="https://siman.cianjur.space" target="_blank" rel="noopener">Buka aplikasi ↗</a>
+          </div>
+          <figure class="case-visual">
+            <div class="mock" aria-hidden="true">
+              <div class="mock-bar"><i></i><i></i><i></i></div>
+              <div class="mock-row"><span class="mock-line strong w-44"></span><span class="mock-pill">Selesai</span></div>
+              <div class="mock-row"><span class="mock-line w-56"></span><span class="mock-pill gold">Diproses</span></div>
+              <div class="mock-row"><span class="mock-line w-36"></span><span class="mock-pill">Tercatat</span></div>
+              <div class="mock-row"><span class="mock-line w-48"></span><span class="mock-pill">Selesai</span></div>
+            </div>
+            <figcaption>Contoh tampilan, bukan data asli.</figcaption>
+          </figure>
+        </div>
+        <div class="case-bottom">
+          <p class="note-lede">Warga yang mengurus pemakaman kadang harus kembali lagi karena berkas yang dibawa kurang. Syaratnya sekarang disebut di awal, sebelum pengajuan dicatat.</p>
+          <ul class="file-rows">
+            <li><span class="f-name">syarat berkas</span><p>disebutkan di awal, kekurangan diketahui sebelum proses berjalan</p></li>
+            <li><span class="f-name">pengajuan</span><p>dicatat satu per satu, tidak lagi hanya di buku tulis</p></li>
+            <li><span class="f-name">surat izin penguburan</span><p>diterbitkan dari catatan pengajuan tersebut</p></li>
+            <li><span class="f-name">arsip</span><p>catatan lama bisa dicari lagi saat dibutuhkan</p></li>
+          </ul>
+        </div>
+      </article>
