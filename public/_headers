@@ -6,3 +6,6 @@
 
 /favicon.svg
   Cache-Control: public, max-age=86400
+
+/utama.js
+  Cache-Control: public, max-age=3600
